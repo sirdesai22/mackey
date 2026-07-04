@@ -1,0 +1,46 @@
+appId: com.yourcompany.macky-host
+productName: Macky Host
+directories:
+  output: release
+  buildResources: resources
+files:
+  - dist-main/**/*
+  - dist-renderer/**/*
+  - resources/**/*
+  - "!**/.DS_Store"
+extraResources:
+  - from: resources
+    to: resources
+    filter: ["**/*"]
+asar: true
+mac:
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+    - target: zip
+      arch:
+        - x64
+        - arm64
+  category: public.app-category.developer-tools
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  notarize: false
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  icon: resources/icon.ico
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+rebuild:
+  - node-pty
+  - "@roamhq/wrtc"

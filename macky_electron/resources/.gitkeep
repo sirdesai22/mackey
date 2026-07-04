@@ -1,0 +1,6 @@
+# Add these icon files for the app and tray:
+# - icon.png (app icon, 512x512 or 1024x1024)
+# - icon.ico (Windows app icon)
+# - tray-icon.png (16x16, grey - idle)
+# - tray-icon-connected.png (16x16, green - connected)
+# - tray-icon-waiting.png (16x16, yellow - pairing request)
